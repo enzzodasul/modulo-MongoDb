@@ -1,457 +1,286 @@
-# 🍃 MongoDB — Estudos Full Stack | Codi Academy
+# 🍃 MongoDB — Curso Full Stack | Codi Academy
 
-Repositório dedicado aos meus estudos de MongoDB durante o curso Full Stack da Codi Academy.
+<p align="center">
+  <img src="https://img.shields.io/badge/MongoDB-9.0.8-47A248?style=for-the-badge&logo=mongodb&logoColor=white" />
+  <img src="https://img.shields.io/badge/MongoDB_Shell-2.14.3-00684A?style=for-the-badge&logo=mongodb&logoColor=white" />
+  <img src="https://img.shields.io/badge/Status-Em%20Aprendizado-blue?style=for-the-badge" />
+</p>
 
-Aqui estão documentados os conceitos fundamentais, instalação, configuração do ambiente, comandos do MongoDB Shell (mongosh), criação de bancos de dados, coleções, documentos e operações CRUD.
+Repositório dedicado aos estudos de **MongoDB** durante o curso Full Stack da Codi Academy.
 
-O objetivo é aprender na prática como armazenar, consultar, atualizar e excluir dados utilizando MongoDB.
-
----
-
-# 📚 SUMÁRIO
-
-1. [O que é MongoDB?](#-o-que-é-mongodb)
-2. [SQL x NoSQL](#-sql-x-nosql)
-3. [Entendendo a estrutura do MongoDB](#-entendendo-a-estrutura-do-mongodb)
-4. [Cluster, Database, Collection e Document](#-cluster-database-collection-e-document)
-5. [Ferramentas do MongoDB](#-ferramentas-do-mongodb)
-6. [Instalação e configuração](#-instalação-e-configuração)
-7. [Conectando ao MongoDB](#-conectando-ao-mongodb)
-8. [Primeiros comandos](#-primeiros-comandos)
-9. [Criando bancos e coleções](#-criando-bancos-e-coleções)
-10. [Inserindo documentos](#-inserindo-documentos)
-11. [Consultando dados](#-consultando-dados)
-12. [Atualizando documentos](#-atualizando-documentos)
-13. [Excluindo documentos](#-excluindo-documentos)
-14. [Tipos de dados](#-tipos-de-dados)
-15. [Entendendo o campo \_id e ObjectId](#-entendendo-o-campo-_id-e-objectid)
-16. [Comandos para o dia a dia](#-comandos-para-o-dia-a-dia)
-17. [Exercícios práticos](#-exercícios-práticos)
-18. [Erros comuns](#-erros-comuns)
+Este material reúne conceitos, instalações, configurações, comandos, exemplos práticos e anotações para facilitar o aprendizado e servir como material de consulta durante o desenvolvimento de aplicações.
 
 ---
 
-# 🍃 O QUE É MONGODB?
+# 📚 Sumário
+
+1. [O que é MongoDB?](#-1-o-que-é-mongodb)
+2. [SQL x NoSQL](#-2-sql-x-nosql)
+3. [Como funciona a estrutura do MongoDB](#-3-como-funciona-a-estrutura-do-mongodb)
+4. [Ferramentas do MongoDB](#-4-ferramentas-do-mongodb)
+5. [Instalação e configuração](#-5-instalação-e-configuração)
+6. [Conectando ao MongoDB](#-6-conectando-ao-mongodb)
+7. [Conhecendo o mongosh](#-7-conhecendo-o-mongosh)
+8. [Criando e selecionando bancos](#-8-criando-e-selecionando-bancos)
+9. [Criando coleções](#-9-criando-coleções)
+10. [Documentos e tipos de dados](#-10-documentos-e-tipos-de-dados)
+11. [Inserindo documentos](#-11-inserindo-documentos)
+12. [Consultando documentos](#-12-consultando-documentos)
+13. [Filtros e operadores de pesquisa](#-13-filtros-e-operadores-de-pesquisa)
+14. [Operadores lógicos](#-14-operadores-lógicos)
+15. [Filtros avançados](#-15-filtros-avançados)
+16. [Ordenação e paginação](#-16-ordenação-e-paginação)
+17. [Atualizando documentos](#-17-atualizando-documentos)
+18. [Excluindo documentos](#-18-excluindo-documentos)
+19. [Contando documentos](#-19-contando-documentos)
+20. [Trabalhando com arrays](#-20-trabalhando-com-arrays)
+21. [Trabalhando com ObjectId](#-21-trabalhando-com-objectid)
+22. [Comandos essenciais — consulta rápida](#-22-comandos-essenciais--consulta-rápida)
+23. [Exercícios práticos](#-23-exercícios-práticos)
+24. [Erros comuns](#-24-erros-comuns)
+25. [Próximos passos](#-25-próximos-passos)
+
+---
+
+# 🍃 1. O que é MongoDB?
 
 MongoDB é um banco de dados NoSQL orientado a documentos.
 
-Diferentemente dos bancos relacionais tradicionais, que organizam informações em tabelas e linhas, o MongoDB armazena os dados em documentos no formato BSON.
+Diferentemente dos bancos relacionais tradicionais, que organizam os dados em tabelas e linhas, o MongoDB armazena informações em documentos semelhantes a objetos JavaScript.
 
-BSON significa Binary JSON. É um formato binário semelhante ao JSON, que também permite armazenar tipos de dados específicos, como datas e ObjectId.
+É bastante utilizado em aplicações modernas, APIs, sistemas web e aplicações Full Stack.
 
-### Exemplo de documento MongoDB:
+### Principais características
 
-```json
+- Banco de dados NoSQL.
+- Armazenamento orientado a documentos.
+- Estrutura flexível.
+- Trabalha com documentos BSON.
+- Permite armazenar objetos e arrays.
+- Possui suporte a consultas e filtros.
+- Pode trabalhar com grandes volumes de dados.
+
+### Exemplo de documento
+
+```javascript
 {
-    "nome": "Enzzo",
-    "idade": 26,
-    "curso": "Full Stack",
-    "cidade": "Juiz de Fora"
+  nome: "Maraisa",
+  idade: 25,
+  ativo: true,
+  curso: ["JavaScript", "Python"]
 }
 ```
 
-Cada documento representa um registro com informações organizadas em campos e valores.
-
-### Onde o MongoDB é utilizado?
-
-- Aplicações web.
-- Aplicativos mobile.
-- Sistemas de gerenciamento.
-- Plataformas SaaS.
-- APIs com Node.js.
-- Sistemas de usuários e autenticação.
-- Aplicações que trabalham com grandes volumes de dados.
+Esse documento representa um registro de uma pessoa dentro de uma coleção.
 
 ---
 
-# 🔄 SQL x NoSQL
+# 🔄 2. SQL x NoSQL
 
-Existem diferentes maneiras de organizar informações em bancos de dados.
+Existem diferentes formas de armazenar e organizar informações.
 
-| SQL                           | NoSQL                   |
-| ----------------------------- | ----------------------- |
-| Organizado em tabelas         | Organizado em coleções  |
-| Registros em linhas           | Registros em documentos |
-| Colunas                       | Campos                  |
-| Estrutura geralmente definida | Estrutura flexível      |
-| Exemplo: MySQL                | Exemplo: MongoDB        |
+| SQL                           | NoSQL                |
+| ----------------------------- | -------------------- |
+| Banco relacional              | Banco não relacional |
+| Tabelas                       | Coleções             |
+| Linhas                        | Documentos           |
+| Colunas                       | Campos               |
+| Estrutura geralmente definida | Estrutura flexível   |
+| Exemplo: MySQL                | Exemplo: MongoDB     |
 
 ### Exemplo SQL
 
-| id  | nome  | idade |
-| --- | ----- | ----- |
-| 1   | Enzzo | 26    |
-| 2   | Ana   | 22    |
+| id  | nome    | idade |
+| --- | ------- | ----- |
+| 1   | Maraisa | 25    |
+| 2   | Ana     | 22    |
 
 ### Exemplo MongoDB
 
-```json
-[
-    {
-        "nome": "Enzzo",
-        "idade": 26
-    },
-    {
-        "nome": "Ana",
-        "idade": 22
-    }
-]
+```javascript
+{
+  nome: "Maraisa",
+  idade: 25
+}
+
+{
+  nome: "Ana",
+  idade: 22
+}
 ```
 
-No MongoDB, documentos de uma mesma coleção podem ter campos diferentes, embora seja importante manter uma estrutura organizada na aplicação.
+**Importante:** No MongoDB, documentos da mesma coleção podem possuir campos diferentes.
 
 ---
 
-# 🧠 ENTENDENDO A ESTRUTURA DO MONGODB
+# 🏗️ 3. Como funciona a estrutura do MongoDB
 
-Antes de começar a utilizar os comandos, é importante entender como as informações são organizadas.
-
-A hierarquia básica é:
+A organização dos dados segue esta hierarquia:
 
 ```text
-CLUSTER / DEPLOYMENT
-       |
-       |
-   DATABASE
-       |
-       |
-   COLLECTION
-       |
-       |
-   DOCUMENT
-       |
-       |
-     FIELDS
+MongoDB Server
+    |
+    └── Database
+          |
+          └── Collection
+                 |
+                 └── Document
+                        |
+                        └── Fields
 ```
 
-Vamos entender cada parte.
+### Entendendo cada nível
 
-## 1. Cluster / Deployment
+| Estrutura  | Significado                                 |
+| ---------- | ------------------------------------------- |
+| Server     | Servidor responsável por executar o MongoDB |
+| Database   | Banco de dados                              |
+| Collection | Coleção que agrupa documentos               |
+| Document   | Registro com informações                    |
+| Fields     | Campos que armazenam os valores             |
 
-É a infraestrutura ou ambiente onde o banco de dados está hospedado.
+### Exemplo prático
 
-Um cluster pode ser composto por um ou vários servidores, dependendo da arquitetura.
-
-Exemplos:
-
-- MongoDB Atlas: cluster hospedado na nuvem.
-- MongoDB local: servidor instalado no próprio computador.
-
-No meu computador, utilizo um servidor MongoDB local.
-
-## 2. Database (Banco de dados)
-
-É um espaço que organiza diferentes coleções.
-
-Exemplo:
-
-```text
-codi_academy
-```
-
-Dentro desse banco podemos ter:
+Imagine um sistema de uma escola:
 
 ```text
 codi_academy
     |
-    |--- alunos
+    ├── alunos
+    |     ├── Documento 1
+    |     ├── Documento 2
+    |     └── Documento 3
     |
-    |--- cursos
-    |
-    |--- professores
-    |
-    |--- matriculas
+    └── cursos
+          ├── Documento 1
+          └── Documento 2
 ```
 
-Cada coleção guarda documentos relacionados a determinado assunto.
+O banco `codi_academy` possui duas coleções: `alunos` e `cursos`.
 
-## 3. Collection (Coleção)
-
-É um agrupamento de documentos.
-
-É semelhante a uma tabela em bancos SQL, mas possui maior flexibilidade de estrutura.
-
-Exemplos:
-
-```text
-alunos
-cursos
-professores
-produtos
-clientes
-```
-
-Uma coleção chamada `alunos` pode armazenar vários documentos de alunos.
-
-## 4. Document (Documento)
-
-É o registro individual armazenado dentro de uma coleção.
-
-Exemplo:
-
-```json
-{
-    "nome": "Enzzo",
-    "idade": 26,
-    "curso": "Full Stack"
-}
-```
-
-Cada documento pode possuir diferentes informações.
-
-## 5. Fields (Campos)
-
-São as propriedades que existem dentro de um documento.
-
-No exemplo:
-
-```json
-{
-    "nome": "Enzzo",
-    "idade": 26,
-    "curso": "Full Stack"
-}
-```
-
-Temos três campos:
-
-- nome
-- idade
-- curso
-
-Cada campo possui um valor.
-
-### Resumo das diferenças
-
-| Conceito   | Significado                  | Exemplo        |
-| ---------- | ---------------------------- | -------------- |
-| Cluster    | Infraestrutura do banco      | MongoDB Atlas  |
-| Server     | Processo que executa o banco | mongod         |
-| Database   | Banco de dados               | codi_academy   |
-| Collection | Agrupamento de documentos    | alunos         |
-| Document   | Registro individual          | Dados do Enzzo |
-| Field      | Campo de informação          | nome           |
-| Value      | Valor do campo               | "Enzzo"        |
-
-**Importante:** Cluster não é sinônimo de Database. Um cluster pode hospedar diversos bancos de dados, e cada banco pode possuir diversas coleções.
+Cada coleção contém documentos com informações específicas.
 
 ---
 
-# 🛠️ FERRAMENTAS DO MONGODB
+# 🧰 4. Ferramentas do MongoDB
 
-O MongoDB possui ferramentas diferentes, cada uma com uma finalidade.
+Durante os estudos, utilizamos três ferramentas principais.
 
-## MongoDB Server
+### MongoDB Server
 
-É o servidor responsável por armazenar e gerenciar os dados.
+É o servidor que executa o banco de dados.
 
-Seu executável principal é:
+Seu executável é:
 
-```text
+```powershell
 mongod
 ```
 
-No meu computador, está instalado em:
+### MongoDB Shell (mongosh)
 
-```text
-C:\Program Files\MongoDB\Server\9.0\bin\mongod.exe
-```
+É o terminal utilizado para interagir com o banco de dados por meio de comandos.
 
-## MongoDB Shell (mongosh)
-
-É o terminal interativo utilizado para executar comandos no banco.
-
-Exemplo:
+Seu executável é:
 
 ```powershell
 mongosh
 ```
 
-Através dele podemos criar bancos, inserir documentos, consultar informações e muito mais.
+### MongoDB Compass
 
-## MongoDB Compass
-
-É a interface gráfica do MongoDB.
-
-Permite visualizar:
-
-- Bancos de dados.
-- Coleções.
-- Documentos.
-- Campos.
-- Índices.
-- Consultas.
-
-O Compass facilita a visualização das informações sem precisar executar todos os comandos pelo terminal.
+É uma interface gráfica que permite visualizar bancos, coleções e documentos sem precisar utilizar apenas o terminal.
 
 ---
 
-# 💻 INSTALAÇÃO E CONFIGURAÇÃO
+# 💻 5. Instalação e configuração
 
-Para trabalhar com MongoDB no Windows, precisamos conhecer três componentes:
+### Downloads oficiais
 
-1. MongoDB Server.
-2. MongoDB Shell.
-3. MongoDB Compass.
-
-Eles possuem funções diferentes e podem ser instalados separadamente.
-
-## 1. MongoDB Community Server
-
-Download oficial:
-
-https://www.mongodb.com/try/download/community
-
-Selecione:
-
-- Platform: Windows.
-- Package: MSI.
-- Version: versão estável disponível.
-
-Durante a instalação, configure o MongoDB como serviço do Windows.
-
-O serviço permite que o banco seja iniciado automaticamente.
-
-## 2. MongoDB Shell (mongosh)
-
-O Shell precisa ser instalado separadamente quando não estiver incluído na instalação do servidor.
-
-Download oficial:
-
-https://www.mongodb.com/try/download/shell
-
-Selecione:
-
-- Platform: Windows x64 (10+).
-- Package: MSI.
-- Version: versão estável disponível.
-
-Depois da instalação, feche e abra novamente o terminal.
-
-Teste:
-
-```powershell
-mongosh --version
-```
-
-Resultado esperado:
-
-```text
-2.14.3
-```
-
-A versão pode ser diferente dependendo da instalação.
+| Ferramenta               | Link                                           |
+| ------------------------ | ---------------------------------------------- |
+| MongoDB Community Server | https://www.mongodb.com/try/download/community |
+| MongoDB Shell            | https://www.mongodb.com/try/download/shell     |
+| MongoDB Compass          | https://www.mongodb.com/try/download/compass   |
 
 Documentação oficial:
 
-https://www.mongodb.com/docs/mongodb-shell/install/
+https://www.mongodb.com/docs/
 
-## 3. MongoDB Compass
+### Verificando a instalação
 
-Download oficial:
-
-https://www.mongodb.com/try/download/compass
-
-É o aplicativo visual para administrar os bancos.
-
-## 4. Verificando a instalação
-
-No PowerShell:
-
-```powershell
-where.exe mongod
-```
-
-Localiza o executável do servidor no PATH.
-
-```powershell
-where.exe mongosh
-```
-
-Localiza o executável do Shell no PATH.
+Abra o PowerShell e execute:
 
 ```powershell
 mongosh --version
 ```
 
-Mostra a versão do MongoDB Shell.
+Para verificar o servidor:
 
----
+```powershell
+mongod --version
+```
 
-# 🔌 CONECTANDO AO MONGODB
+Se os comandos forem reconhecidos, as ferramentas estão disponíveis no terminal.
 
-Depois de instalar os componentes, precisamos conectar ao servidor.
+**Atenção:** `mongod` e `mongosh` são ferramentas diferentes. O servidor pode estar instalado e funcionando mesmo que o comando `mongosh` ainda não esteja disponível.
 
-## 1. Verificar se o serviço está funcionando
-
-No PowerShell:
+### Verificando o serviço no Windows
 
 ```powershell
 Get-Service MongoDB
 ```
 
-Se aparecer:
+Se estiver funcionando, o resultado deverá apresentar:
 
 ```text
 Status: Running
 ```
 
-Significa que o serviço está em execução.
-
 Para iniciar o serviço, caso esteja parado, abra o PowerShell como administrador e execute:
 
 ```powershell
-net start MongoDB
+Start-Service MongoDB
 ```
 
-Não é necessário iniciar novamente se ele já estiver rodando.
+---
 
-## 2. Entrar no MongoDB Shell
+# 🔌 6. Conectando ao MongoDB
 
-No PowerShell:
-
-```powershell
-mongosh
-```
-
-Ou utilizando o endereço local:
+Com o servidor funcionando, abra o PowerShell e execute:
 
 ```powershell
 mongosh "mongodb://127.0.0.1:27017"
 ```
 
-Endereço padrão do MongoDB local:
+Essa conexão utiliza o MongoDB instalado localmente.
+
+### Entendendo o endereço
+
+| Parte      | Significado               |
+| ---------- | ------------------------- |
+| mongodb:// | Protocolo de conexão      |
+| 127.0.0.1  | Endereço local da máquina |
+| 27017      | Porta padrão do MongoDB   |
+
+Quando a conexão funciona, o terminal apresenta algo semelhante a:
 
 ```text
-mongodb://127.0.0.1:27017
-```
-
-## 3. Identificando que estamos conectados
-
-Quando a conexão funcionar, aparecerá algo semelhante a:
-
-```text
-Using MongoDB: 9.0.8
-Using Mongosh: 2.14.3
-
 test>
 ```
 
-O prompt `test>` indica que estamos dentro do MongoDB Shell, utilizando o banco `test`.
+Isso significa que você já está dentro do MongoDB Shell.
 
 ---
 
-# ⚠️ POWERSHELL X MONGOSH
+# ⌨️ 7. Conhecendo o mongosh
 
-Uma diferença muito importante durante as aulas!
+Existem dois ambientes diferentes:
 
-Existem dois ambientes diferentes.
-
-## PowerShell
+### PowerShell
 
 É o terminal do Windows.
 
-É nele que executamos:
+Comandos executados nele:
 
 ```powershell
 mongosh --version
@@ -461,378 +290,660 @@ mongosh --version
 mongosh
 ```
 
-## MongoDB Shell
+### MongoDB Shell
 
-É o ambiente interativo do banco de dados.
-
-Quando aparece:
-
-```text
-test>
-```
-
-ou:
-
-```text
-codi_academy>
-```
-
-Significa que já estamos dentro do MongoDB.
-
-Nesse ambiente executamos:
-
-```javascript
-show dbs
-```
-
-```javascript
-show collections
-```
-
-```javascript
-db.alunos.find()
-```
-
-### Erro comum
-
-Não execute:
-
-```javascript
-mongosh --version
-```
-
-dentro do MongoDB Shell.
-
-Isso pode gerar:
-
-```text
-ReferenceError: mongosh is not defined
-```
-
-O comando `mongosh` serve para abrir o Shell pelo PowerShell. Não é um comando interno para executar depois que já estamos conectados.
-
----
-
-# 🧪 PRIMEIROS COMANDOS
-
-Agora vamos conhecer os principais comandos.
-
-## 1. Listar bancos de dados
-
-```javascript
-show dbs
-```
-
-Mostra os bancos de dados que possuem dados armazenados.
+É o ambiente de comandos do banco de dados.
 
 Exemplo:
 
-```text
-admin
-config
-local
-test
-```
-
-## 2. Selecionar um banco
-
 ```javascript
-use codi_academy
+show dbs
 ```
-
-Seleciona o banco chamado `codi_academy`.
-
-Se ele não existir, será criado quando receber sua primeira gravação.
-
-## 3. Descobrir o banco atual
 
 ```javascript
 db
 ```
 
-Mostra o nome do banco selecionado.
-
-## 4. Listar coleções
-
 ```javascript
 show collections
 ```
 
-Mostra as coleções existentes no banco atual.
+**Importante:** Depois que aparecer `test>` ou o nome de outro banco seguido de `>`, você já está dentro do mongosh.
 
-## 5. Ver informações do banco
+Não execute `mongosh --version` novamente dentro dele.
 
-```javascript
-db.stats()
-```
-
-Exibe estatísticas do banco selecionado.
-
-## 6. Limpar o terminal
+### Sair do mongosh
 
 ```javascript
-cls
+exit
 ```
-
-Limpa a tela do terminal em ambientes Windows compatíveis.
 
 ---
 
-# 🏗️ CRIANDO BANCOS E COLEÇÕES
+# 🗄️ 8. Criando e selecionando bancos
 
-## Criando um banco
+### Listar bancos existentes
+
+```javascript
+show dbs
+```
+
+### Selecionar um banco
 
 ```javascript
 use codi_academy
 ```
 
-Esse comando seleciona o banco.
+### Verificar o banco atual
 
-Importante: o MongoDB não precisa criar fisicamente o banco imediatamente. Ele passa a aparecer em `show dbs` após receber dados.
+```javascript
+db
+```
 
-## Criando uma coleção manualmente
+### Criar um banco
+
+No MongoDB, o banco é efetivamente criado quando recebe os primeiros dados.
+
+Exemplo:
+
+```javascript
+use codi_academy
+```
+
+Depois, insira um documento:
+
+```javascript
+db.alunos.insertOne({
+    nome: 'Enzzo',
+    curso: 'Full Stack'
+})
+```
+
+Agora execute:
+
+```javascript
+show dbs
+```
+
+O banco deverá aparecer na listagem.
+
+---
+
+# 📂 9. Criando coleções
+
+Uma coleção é um agrupamento de documentos.
+
+### Listar coleções
+
+```javascript
+show collections
+```
+
+### Criar uma coleção
 
 ```javascript
 db.createCollection('alunos')
 ```
 
-Cria uma coleção chamada `alunos`.
-
-Resultado esperado:
-
-```javascript
-{
-    ok: 1
-}
-```
-
-## Criando outra coleção
+### Criar outra coleção
 
 ```javascript
 db.createCollection('cursos')
 ```
 
-Agora temos duas coleções:
-
-```text
-codi_academy
-    |
-    |--- alunos
-    |
-    |--- cursos
-```
-
-## Criando uma coleção automaticamente
-
-Também podemos criar uma coleção simplesmente inserindo um documento:
+### Verificar as coleções
 
 ```javascript
-db.professores.insertOne({
-    nome: 'Carlos'
-})
+show collections
 ```
 
-Se a coleção `professores` não existir, o MongoDB poderá criá-la automaticamente durante a inserção.
+**Observação:** O MongoDB também cria uma coleção automaticamente quando você insere um documento nela pela primeira vez.
 
 ---
 
-# 📥 INSERINDO DOCUMENTOS
+# 🧩 10. Documentos e tipos de dados
 
-Inserir documentos significa armazenar registros dentro de uma coleção.
+No MongoDB, os documentos são armazenados no formato BSON, uma representação binária semelhante ao JSON.
 
-## 1. Inserindo um aluno
+### Exemplo de documento
+
+```javascript
+{
+  "nome": "Maraisa", // String
+  "idade": 25, // Number
+  "ativo": false, // Boolean
+  "curso": ["js", "python"], // Array
+  "endereco": {
+    "cidade": "Juiz de Fora",
+    "estado": "MG"
+  }, // Object
+  "_id": ObjectId() // ObjectId
+}
+```
+
+### Principais tipos de dados
+
+| Tipo     | Significado              | Exemplo            |
+| -------- | ------------------------ | ------------------ |
+| String   | Texto                    | `"Maraisa"`        |
+| Number   | Número                   | `25`               |
+| Boolean  | Verdadeiro ou falso      | `true`             |
+| Array    | Lista de valores         | `["js", "python"]` |
+| Object   | Objeto com outros campos | `{ cidade: "JF" }` |
+| ObjectId | Identificador único      | `ObjectId()`       |
+| Date     | Data                     | `new Date()`       |
+| Null     | Valor vazio              | `null`             |
+
+### Entendendo os tipos
+
+**String**
+
+```javascript
+nome: 'Maraisa'
+```
+
+**Number**
+
+```javascript
+idade: 25
+```
+
+**Boolean**
+
+```javascript
+ativo: false
+```
+
+**Array**
+
+```javascript
+curso: ['js', 'python']
+```
+
+**Object**
+
+```javascript
+endereco: {
+  cidade: "Juiz de Fora",
+  estado: "MG"
+}
+```
+
+**ObjectId**
+
+```javascript
+_id: ObjectId()
+```
+
+### Importante sobre o identificador
+
+O MongoDB cria automaticamente um campo `_id` quando inserimos um documento sem informar esse campo.
+
+O `_id` identifica cada documento de maneira única.
+
+O padrão é utilizar `_id`, e não `id`.
+
+---
+
+# ➕ 11. Inserindo documentos
+
+### Inserir um documento
+
+Utilizamos `insertOne()` para inserir um documento.
 
 ```javascript
 db.alunos.insertOne({
-    nome: 'Leonel'
+    nome: 'Maraisa',
+    idade: 25,
+    ativo: true,
+    curso: ['js', 'python']
 })
 ```
 
-O comando `insertOne()` insere um único documento.
+### Inserir vários documentos
 
-## 2. Inserindo um aluno com mais informações
-
-```javascript
-db.alunos.insertOne({
-    nome: 'Ana Silva',
-    idade: 22,
-    curso: 'Full-Stack',
-    cidade: 'Juiz de Fora'
-})
-```
-
-Agora temos mais campos dentro do documento.
-
-## 3. Inserindo vários documentos
+Utilizamos `insertMany()` para inserir vários documentos de uma vez.
 
 ```javascript
 db.alunos.insertMany([
     {
-        nome: 'Enzzo',
-        idade: 26,
-        curso: 'Full Stack'
+        nome: 'Ana',
+        idade: 22,
+        ativo: true
+    },
+    {
+        nome: 'Carlos',
+        idade: 28,
+        ativo: false
     },
     {
         nome: 'Leonel',
-        idade: 25,
-        curso: 'Full Stack'
-    },
-    {
-        nome: 'Ana',
-        idade: 22,
-        curso: 'Data Science'
+        idade: 30,
+        ativo: true
     }
 ])
 ```
 
-O método `insertMany()` permite inserir vários documentos de uma vez.
+### Resultado
 
-## 4. Inserindo cursos
-
-```javascript
-db.cursos.insertOne({
-    curso: 'Full-Stack',
-    duracao: '12 meses',
-    modalidade: 'online',
-    instituicao: 'Codi Academy'
-})
-```
-
-Outro exemplo:
-
-```javascript
-db.cursos.insertOne({
-    curso: 'Data Science',
-    duracao: '6 meses',
-    modalidade: 'online',
-    instituicao: 'Codi Academy'
-})
-```
+O MongoDB retorna informações sobre a operação, incluindo os identificadores dos documentos inseridos.
 
 ---
 
-# 🔍 CONSULTANDO DADOS
+# 🔍 12. Consultando documentos
 
-Consultar significa buscar informações armazenadas no banco.
+Para consultar informações utilizamos `find()`.
 
-## 1. Consultar todos os alunos
+### Consultar todos os documentos
 
 ```javascript
 db.alunos.find()
 ```
 
-Retorna todos os documentos da coleção `alunos`.
-
-## 2. Consultar um único aluno
+### Consultar um documento
 
 ```javascript
 db.alunos.findOne()
 ```
 
-Retorna um documento que corresponda à consulta.
-
-## 3. Consultar por nome
+### Pesquisar pelo nome
 
 ```javascript
 db.alunos.find({
-    nome: 'Leonel'
+    nome: 'Maraisa'
 })
 ```
 
-Retorna documentos cujo campo `nome` seja igual a `Leonel`.
-
-## 4. Consultar por idade
+### Pesquisar pela idade
 
 ```javascript
 db.alunos.find({
-    idade: 22
+    idade: 25
 })
 ```
 
-Busca alunos com idade igual a 22.
-
-## 5. Consultar por cidade
+### Pesquisar por mais de um campo
 
 ```javascript
 db.alunos.find({
-    cidade: 'Juiz de Fora'
+    nome: 'Maraisa',
+    idade: 25
 })
 ```
 
-## 6. Consultar usando mais de uma condição
+Nesse exemplo, as duas condições precisam ser verdadeiras.
+
+### Exibir apenas campos específicos
+
+O segundo argumento do `find()` permite selecionar quais campos serão exibidos.
 
 ```javascript
-db.alunos.find({
-    cidade: 'Juiz de Fora',
-    idade: 22
-})
+db.alunos.find(
+    {},
+    {
+        nome: 1,
+        idade: 1
+    }
+)
 ```
 
-Quando colocamos várias condições no mesmo filtro, o MongoDB utiliza AND entre elas.
-
-## 7. Contar documentos
+Para ocultar o identificador:
 
 ```javascript
-db.alunos.countDocuments()
+db.alunos.find(
+    {},
+    {
+        nome: 1,
+        idade: 1,
+        _id: 0
+    }
+)
 ```
-
-Retorna a quantidade de documentos da coleção.
-
-Também podemos contar documentos com um filtro:
-
-```javascript
-db.alunos.countDocuments({
-    curso: 'Full Stack'
-})
-```
-
-## 8. Ordenar resultados
-
-```javascript
-db.alunos.find().sort({
-    nome: 1
-})
-```
-
-Ordena pelo nome em ordem crescente.
-
-```javascript
-db.alunos.find().sort({
-    nome: -1
-})
-```
-
-Ordena em ordem decrescente.
-
-## 9. Limitar resultados
-
-```javascript
-db.alunos.find().limit(2)
-```
-
-Retorna no máximo dois documentos.
-
-## 10. Pular resultados
-
-```javascript
-db.alunos.find().skip(2)
-```
-
-Ignora os dois primeiros documentos.
-
-Muito utilizado em paginação.
 
 ---
 
-# ✏️ ATUALIZANDO DOCUMENTOS
+# 🎯 13. Filtros e operadores de pesquisa
 
-Para alterar informações utilizamos `updateOne()` ou `updateMany()`.
+Os filtros permitem pesquisar documentos de acordo com condições específicas.
 
-## 1. Atualizar um aluno
+A estrutura básica é:
+
+```javascript
+db.alunos.find({
+    campo: {
+        operador: valor
+    }
+})
+```
+
+Exemplo:
+
+```javascript
+db.alunos.find({
+    idade: {
+        $gt: 18
+    }
+})
+```
+
+Nesse caso, estamos procurando alunos com idade maior que 18.
+
+## 13.1 Operadores de comparação
+
+| Operador | Significado                  | Exemplo                            |
+| -------- | ---------------------------- | ---------------------------------- |
+| `$gt`    | Maior que                    | `{ idade: { $gt: 18 } }`           |
+| `$lt`    | Menor que                    | `{ idade: { $lt: 18 } }`           |
+| `$gte`   | Maior ou igual               | `{ idade: { $gte: 18 } }`          |
+| `$lte`   | Menor ou igual               | `{ idade: { $lte: 18 } }`          |
+| `$eq`    | Igual a                      | `{ idade: { $eq: 25 } }`           |
+| `$ne`    | Diferente de                 | `{ idade: { $ne: 25 } }`           |
+| `$in`    | Está dentro de uma lista     | `{ idade: { $in: [18, 20, 25] } }` |
+| `$nin`   | Não está dentro de uma lista | `{ idade: { $nin: [18, 20] } }`    |
+
+### `$gt` — Greater Than (maior que)
+
+```javascript
+db.alunos.find({
+    idade: { $gt: 18 }
+})
+```
+
+Retorna alunos com idade superior a 18 anos.
+
+### `$lt` — Less Than (menor que)
+
+```javascript
+db.alunos.find({
+    idade: { $lt: 18 }
+})
+```
+
+Retorna alunos com idade inferior a 18 anos.
+
+### `$gte` — Greater Than or Equal (maior ou igual)
+
+```javascript
+db.alunos.find({
+    idade: { $gte: 18 }
+})
+```
+
+Retorna alunos com idade igual ou superior a 18 anos.
+
+### `$lte` — Less Than or Equal (menor ou igual)
+
+```javascript
+db.alunos.find({
+    idade: { $lte: 25 }
+})
+```
+
+Retorna alunos com idade igual ou inferior a 25 anos.
+
+### `$eq` — Equal (igual)
+
+```javascript
+db.alunos.find({
+    idade: { $eq: 25 }
+})
+```
+
+Retorna alunos com idade exatamente igual a 25.
+
+Também podemos escrever diretamente:
+
+```javascript
+db.alunos.find({
+    idade: 25
+})
+```
+
+### `$ne` — Not Equal (diferente)
+
+```javascript
+db.alunos.find({
+    idade: { $ne: 25 }
+})
+```
+
+Retorna documentos cuja idade seja diferente de 25.
+
+### `$in` — Dentro de uma lista
+
+```javascript
+db.alunos.find({
+    idade: { $in: [18, 20, 25] }
+})
+```
+
+Retorna alunos com idade 18, 20 ou 25.
+
+### `$nin` — Fora de uma lista
+
+```javascript
+db.alunos.find({
+    idade: { $nin: [18, 20] }
+})
+```
+
+Retorna alunos cuja idade não seja 18 nem 20.
+
+---
+
+# 🧠 14. Operadores lógicos
+
+Os operadores lógicos permitem combinar diferentes condições de pesquisa.
+
+| Operador | Significado                                    |
+| -------- | ---------------------------------------------- |
+| `$and`   | Todas as condições precisam ser verdadeiras    |
+| `$or`    | Pelo menos uma condição precisa ser verdadeira |
+| `$not`   | Inverte uma condição                           |
+| `$nor`   | Nenhuma das condições pode ser verdadeira      |
+
+### `$and` — E
+
+Pesquisar alunos com idade maior que 18 e menor que 30:
+
+```javascript
+db.alunos.find({
+    $and: [{ idade: { $gt: 18 } }, { idade: { $lt: 30 } }]
+})
+```
+
+Também podemos simplificar quando usamos condições em campos diferentes:
+
+```javascript
+db.alunos.find({
+    idade: { $gt: 18 },
+    ativo: true
+})
+```
+
+Nesse exemplo, o aluno precisa ter mais de 18 anos e estar ativo.
+
+### `$or` — OU
+
+Pesquisar alunos com idade 18 ou 25:
+
+```javascript
+db.alunos.find({
+    $or: [{ idade: 18 }, { idade: 25 }]
+})
+```
+
+Basta uma das condições ser verdadeira.
+
+### `$not` — NÃO
+
+Pesquisar alunos cuja idade não seja maior que 18:
+
+```javascript
+db.alunos.find({
+    idade: {
+        $not: { $gt: 18 }
+    }
+})
+```
+
+### `$nor` — Nenhuma das condições
+
+Pesquisar alunos que não tenham idade 18 nem 25:
+
+```javascript
+db.alunos.find({
+    $nor: [{ idade: 18 }, { idade: 25 }]
+})
+```
+
+---
+
+# 🔎 15. Filtros avançados
+
+Além dos operadores de comparação e lógica, existem outros recursos úteis para pesquisas.
+
+### `$exists` — Verificar se um campo existe
+
+```javascript
+db.alunos.find({
+    idade: { $exists: true }
+})
+```
+
+Retorna documentos que possuem o campo `idade`.
+
+Para pesquisar documentos que não possuem esse campo:
+
+```javascript
+db.alunos.find({
+    idade: { $exists: false }
+})
+```
+
+### `$regex` — Pesquisar textos
+
+Pesquisar nomes que começam com a letra A:
+
+```javascript
+db.alunos.find({
+    nome: { $regex: '^A' }
+})
+```
+
+Ignorar diferenças entre letras maiúsculas e minúsculas:
+
+```javascript
+db.alunos.find({
+    nome: {
+        $regex: '^a',
+        $options: 'i'
+    }
+})
+```
+
+Outros exemplos:
+
+```javascript
+// Nome que contém "ana"
+db.alunos.find({
+    nome: { $regex: 'ana', $options: 'i' }
+})
+
+// Nome que termina com "a"
+db.alunos.find({
+    nome: { $regex: 'a$', $options: 'i' }
+})
+```
+
+### Pesquisar dentro de objetos
+
+Se um documento possui um endereço:
+
+```javascript
+{
+  nome: "Maraisa",
+  endereco: {
+    cidade: "Juiz de Fora",
+    estado: "MG"
+  }
+}
+```
+
+Podemos pesquisar pela cidade:
+
+```javascript
+db.alunos.find({
+    'endereco.cidade': 'Juiz de Fora'
+})
+```
+
+Observe que utilizamos aspas no campo `"endereco.cidade"`.
+
+---
+
+# ↕️ 16. Ordenação e paginação
+
+### `sort()` — Ordenar resultados
+
+Ordem crescente:
+
+```javascript
+db.alunos.find().sort({
+    idade: 1
+})
+```
+
+Ordem decrescente:
+
+```javascript
+db.alunos.find().sort({
+    idade: -1
+})
+```
+
+| Valor | Significado |
+| ----- | ----------- |
+| `1`   | Crescente   |
+| `-1`  | Decrescente |
+
+### `limit()` — Limitar resultados
+
+Mostrar somente os primeiros cinco documentos:
+
+```javascript
+db.alunos.find().limit(5)
+```
+
+### `skip()` — Pular resultados
+
+Pular os cinco primeiros documentos:
+
+```javascript
+db.alunos.find().skip(5)
+```
+
+### Combinar os comandos
+
+Exemplo: mostrar cinco alunos, começando depois dos cinco primeiros, ordenados por idade:
+
+```javascript
+db.alunos.find().sort({ idade: 1 }).skip(5).limit(5)
+```
+
+Essa combinação é muito utilizada para criar paginação em aplicações.
+
+---
+
+# ✏️ 17. Atualizando documentos
+
+Para atualizar informações utilizamos `updateOne()` e `updateMany()`.
+
+### `updateOne()` — Atualizar um documento
 
 ```javascript
 db.alunos.updateOne(
-    { nome: 'Leonel' },
+    { nome: 'Maraisa' },
     {
         $set: {
             idade: 26
@@ -841,31 +952,15 @@ db.alunos.updateOne(
 )
 ```
 
-Explicação:
+O primeiro objeto identifica o documento.
 
-- `updateOne()`: atualiza um documento.
-- `{ nome: "Leonel" }`: localiza o documento.
-- `$set`: define ou altera um campo.
-- `idade: 26`: novo valor.
+O segundo informa o que será alterado.
 
-## 2. Atualizar o curso de um aluno
-
-```javascript
-db.alunos.updateOne(
-    { nome: 'Enzzo' },
-    {
-        $set: {
-            curso: 'Desenvolvimento Full Stack'
-        }
-    }
-)
-```
-
-## 3. Atualizar vários documentos
+### `updateMany()` — Atualizar vários documentos
 
 ```javascript
 db.alunos.updateMany(
-    { curso: 'Full Stack' },
+    { ativo: false },
     {
         $set: {
             ativo: true
@@ -876,11 +971,24 @@ db.alunos.updateMany(
 
 Atualiza todos os documentos que correspondem ao filtro.
 
-## 4. Incrementar um número
+### `$set` — Alterar um valor
 
 ```javascript
 db.alunos.updateOne(
-    { nome: 'Enzzo' },
+    { nome: 'Maraisa' },
+    {
+        $set: {
+            cidade: 'Juiz de Fora'
+        }
+    }
+)
+```
+
+### `$inc` — Incrementar um número
+
+```javascript
+db.alunos.updateOne(
+    { nome: 'Maraisa' },
     {
         $inc: {
             idade: 1
@@ -889,100 +997,184 @@ db.alunos.updateOne(
 )
 ```
 
-O operador `$inc` incrementa o valor numérico.
+Aumenta a idade em 1.
+
+Também podemos diminuir:
+
+```javascript
+db.alunos.updateOne(
+    { nome: 'Maraisa' },
+    {
+        $inc: {
+            idade: -1
+        }
+    }
+)
+```
+
+### `$unset` — Remover um campo
+
+```javascript
+db.alunos.updateOne(
+    { nome: 'Maraisa' },
+    {
+        $unset: {
+            cidade: ''
+        }
+    }
+)
+```
+
+Remove o campo `cidade` do documento.
 
 ---
 
-# 🗑️ EXCLUINDO DOCUMENTOS
+# 🗑️ 18. Excluindo documentos
 
-## 1. Excluir um documento
+**Atenção:** Os comandos desta seção podem apagar dados permanentemente.
+
+### `deleteOne()` — Excluir um documento
 
 ```javascript
 db.alunos.deleteOne({
-    nome: 'Leonel'
+    nome: 'Maraisa'
 })
 ```
 
-Remove o primeiro documento que corresponder ao filtro.
+Exclui um documento que corresponde ao filtro.
 
-## 2. Excluir vários documentos
+### `deleteMany()` — Excluir vários documentos
 
 ```javascript
 db.alunos.deleteMany({
-    cidade: 'Juiz de Fora'
+    ativo: false
 })
 ```
 
-Remove todos os documentos que correspondem à condição.
+Exclui todos os documentos que correspondem à condição.
 
-## 3. Excluir todos os documentos de uma coleção
-
-```javascript
-db.alunos.deleteMany({})
-```
-
-Atenção: remove todos os documentos da coleção, mas mantém a coleção.
-
-## 4. Excluir uma coleção inteira
+### `drop()` — Excluir uma coleção
 
 ```javascript
 db.alunos.drop()
 ```
 
-Remove a coleção e seus documentos.
+Remove a coleção inteira e seus documentos.
 
-## 5. Excluir um banco inteiro
+### `dropDatabase()` — Excluir o banco atual
 
 ```javascript
 db.dropDatabase()
 ```
 
-Remove o banco de dados atualmente selecionado.
+Remove o banco de dados selecionado.
 
-**Cuidado:** esses comandos são destrutivos. Utilize apenas em exercícios ou ambientes nos quais você possa perder os dados.
+**Muito cuidado:** Antes de executar comandos de exclusão, confira o banco e o filtro utilizados.
 
 ---
 
-# 🧩 TIPOS DE DADOS
+# 🔢 19. Contando documentos
 
-O MongoDB permite armazenar diferentes tipos de informações.
-
-| Tipo     | Exemplo                      |
-| -------- | ---------------------------- |
-| String   | `"Enzzo"`                    |
-| Number   | `26`                         |
-| Boolean  | `true`                       |
-| Array    | `["React", "Node"]`          |
-| Object   | `{ cidade: "Juiz de Fora" }` |
-| Date     | `new Date()`                 |
-| Null     | `null`                       |
-| ObjectId | `ObjectId()`                 |
-
-### Exemplo completo:
+### `countDocuments()` — Contar todos os documentos
 
 ```javascript
-db.alunos.insertOne({
-    nome: 'Enzzo',
-    idade: 26,
-    ativo: true,
-    cidade: 'Juiz de Fora',
-    tecnologias: ['JavaScript', 'React', 'Node.js'],
-    endereco: {
-        estado: 'Minas Gerais',
-        pais: 'Brasil'
-    },
-    cadastro: new Date(),
-    observacao: null
+db.alunos.countDocuments()
+```
+
+### Contar documentos com uma condição
+
+```javascript
+db.alunos.countDocuments({
+    ativo: true
 })
 ```
 
-Esse documento demonstra como armazenar informações de diferentes tipos.
+### Contar alunos maiores de idade
+
+```javascript
+db.alunos.countDocuments({
+    idade: { $gte: 18 }
+})
+```
 
 ---
 
-# 🆔 ENTENDENDO O CAMPO \_id E ObjectId
+# 📋 20. Trabalhando com arrays
 
-Todo documento MongoDB possui um identificador único chamado `_id`.
+O MongoDB permite armazenar listas dentro dos documentos.
+
+Exemplo:
+
+```javascript
+{
+  nome: "Maraisa",
+  cursos: ["JavaScript", "Python", "React"]
+}
+```
+
+### Pesquisar um valor dentro do array
+
+```javascript
+db.alunos.find({
+    cursos: 'Python'
+})
+```
+
+Retorna documentos cujo array contém `Python`.
+
+### `$all` — Verificar se contém todos os valores
+
+```javascript
+db.alunos.find({
+    cursos: {
+        $all: ['JavaScript', 'Python']
+    }
+})
+```
+
+### `$size` — Pesquisar pelo tamanho do array
+
+```javascript
+db.alunos.find({
+    cursos: {
+        $size: 3
+    }
+})
+```
+
+Retorna documentos com arrays que possuem exatamente três elementos.
+
+### `$push` — Adicionar um elemento
+
+```javascript
+db.alunos.updateOne(
+    { nome: 'Maraisa' },
+    {
+        $push: {
+            cursos: 'Node.js'
+        }
+    }
+)
+```
+
+### `$pull` — Remover um elemento
+
+```javascript
+db.alunos.updateOne(
+    { nome: 'Maraisa' },
+    {
+        $pull: {
+            cursos: 'Python'
+        }
+    }
+)
+```
+
+---
+
+# 🆔 21. Trabalhando com ObjectId
+
+Todo documento possui um identificador chamado `_id`.
 
 Exemplo:
 
@@ -993,194 +1185,331 @@ Exemplo:
 }
 ```
 
-O MongoDB cria automaticamente o campo `_id` quando ele não é informado na inserção.
-
-### O que é ObjectId?
-
-É um tipo de identificador utilizado pelo MongoDB.
-
-Ele permite identificar individualmente cada documento.
-
-### Consultando pelo ID
+### Pesquisar pelo identificador
 
 ```javascript
-db.alunos.findOne({
+db.alunos.find({
     _id: ObjectId('6b0bc4346c36e1a74797ccc5')
 })
 ```
 
-O valor precisa corresponder ao ID real do documento.
+### Criar um ObjectId manualmente
+
+```javascript
+ObjectId()
+```
+
+### Verificar o tipo do identificador
+
+```javascript
+typeof ObjectId()
+```
+
+**Importante:** `ObjectId()` é uma função disponível no ambiente do mongosh. Ela não faz parte do JSON puro.
 
 ---
 
-# 📌 COMANDOS PARA O DIA A DIA
+# ⚡ 22. Comandos essenciais — consulta rápida
 
-| Comando                 | Função                     |
-| ----------------------- | -------------------------- |
-| `show dbs`              | Lista bancos               |
-| `use nomeBanco`         | Seleciona um banco         |
-| `db`                    | Mostra o banco atual       |
-| `show collections`      | Lista coleções             |
-| `db.createCollection()` | Cria coleção               |
-| `insertOne()`           | Insere um documento        |
-| `insertMany()`          | Insere vários documentos   |
-| `find()`                | Consulta documentos        |
-| `findOne()`             | Consulta um documento      |
-| `countDocuments()`      | Conta documentos           |
-| `updateOne()`           | Atualiza um documento      |
-| `updateMany()`          | Atualiza vários documentos |
-| `deleteOne()`           | Exclui um documento        |
-| `deleteMany()`          | Exclui vários documentos   |
-| `drop()`                | Exclui uma coleção         |
-| `dropDatabase()`        | Exclui o banco atual       |
-| `db.stats()`            | Exibe estatísticas         |
-| `exit`                  | Sai do MongoDB Shell       |
+Esta seção funciona como uma cola para consultar os principais comandos durante as aulas.
+
+## Bancos e coleções
+
+| Comando                         | Função              |
+| ------------------------------- | ------------------- |
+| `show dbs`                      | Listar bancos       |
+| `use nomeBanco`                 | Selecionar banco    |
+| `db`                            | Mostrar banco atual |
+| `show collections`              | Listar coleções     |
+| `db.createCollection("alunos")` | Criar coleção       |
+| `db.alunos.drop()`              | Excluir coleção     |
+| `db.dropDatabase()`             | Excluir banco atual |
+
+## Inserção e pesquisa
+
+| Comando            | Função                    |
+| ------------------ | ------------------------- |
+| `insertOne()`      | Inserir um documento      |
+| `insertMany()`     | Inserir vários documentos |
+| `find()`           | Pesquisar documentos      |
+| `findOne()`        | Pesquisar um documento    |
+| `countDocuments()` | Contar documentos         |
+
+## Atualização e exclusão
+
+| Comando        | Função                         |
+| -------------- | ------------------------------ |
+| `updateOne()`  | Atualizar um documento         |
+| `updateMany()` | Atualizar vários documentos    |
+| `$set`         | Alterar ou adicionar campo     |
+| `$inc`         | Incrementar ou diminuir número |
+| `$unset`       | Remover campo                  |
+| `deleteOne()`  | Excluir um documento           |
+| `deleteMany()` | Excluir vários documentos      |
+
+## Operadores de comparação
+
+| Operador | Significado         |
+| -------- | ------------------- |
+| `$gt`    | Maior que           |
+| `$lt`    | Menor que           |
+| `$gte`   | Maior ou igual      |
+| `$lte`   | Menor ou igual      |
+| `$eq`    | Igual               |
+| `$ne`    | Diferente           |
+| `$in`    | Dentro de uma lista |
+| `$nin`   | Fora de uma lista   |
+
+## Operadores lógicos
+
+| Operador | Significado      |
+| -------- | ---------------- |
+| `$and`   | E                |
+| `$or`    | OU               |
+| `$not`   | NÃO              |
+| `$nor`   | Nenhuma condição |
+
+## Outros operadores
+
+| Operador  | Significado                     |
+| --------- | ------------------------------- |
+| `$exists` | Verificar existência de campo   |
+| `$regex`  | Pesquisa por expressão regular  |
+| `$all`    | Verificar elementos de um array |
+| `$size`   | Verificar tamanho de um array   |
+| `$push`   | Adicionar elemento ao array     |
+| `$pull`   | Remover elemento do array       |
+
+## Ordenação e paginação
+
+| Comando               | Função                     |
+| --------------------- | -------------------------- |
+| `sort({ idade: 1 })`  | Ordem crescente            |
+| `sort({ idade: -1 })` | Ordem decrescente          |
+| `limit(5)`            | Limitar a cinco resultados |
+| `skip(5)`             | Pular cinco resultados     |
 
 ---
 
-# 🧪 EXERCÍCIOS PRÁTICOS
+# 📝 23. Exercícios práticos
 
-## Exercício 1 — Criar um banco de dados
+Utilize os exercícios abaixo para praticar os comandos aprendidos.
+
+### Preparando os dados
+
+Selecione o banco:
 
 ```javascript
 use codi_academy
 ```
 
-Objetivo: selecionar o banco utilizado durante as aulas.
-
-## Exercício 2 — Criar coleções
+Crie a coleção:
 
 ```javascript
 db.createCollection('alunos')
-db.createCollection('cursos')
-db.createCollection('professores')
 ```
 
-Objetivo: organizar as informações por categoria.
-
-## Exercício 3 — Inserir alunos
+Insira os documentos:
 
 ```javascript
 db.alunos.insertMany([
     {
-        nome: 'Enzzo',
-        idade: 26,
-        curso: 'Full Stack',
-        cidade: 'Juiz de Fora'
+        nome: 'Maraisa',
+        idade: 25,
+        ativo: true,
+        cursos: ['JavaScript', 'Python'],
+        endereco: {
+            cidade: 'Juiz de Fora',
+            estado: 'MG'
+        }
+    },
+    {
+        nome: 'Ana',
+        idade: 22,
+        ativo: true,
+        cursos: ['React', 'HTML'],
+        endereco: {
+            cidade: 'Rio de Janeiro',
+            estado: 'RJ'
+        }
+    },
+    {
+        nome: 'Carlos',
+        idade: 17,
+        ativo: false,
+        cursos: ['Python'],
+        endereco: {
+            cidade: 'São Paulo',
+            estado: 'SP'
+        }
     },
     {
         nome: 'Leonel',
-        idade: 25,
-        curso: 'Full Stack',
-        cidade: 'Juiz de Fora'
+        idade: 30,
+        ativo: true,
+        cursos: ['Node.js', 'MongoDB'],
+        endereco: {
+            cidade: 'Juiz de Fora',
+            estado: 'MG'
+        }
     },
     {
-        nome: 'Ana Silva',
-        idade: 22,
-        curso: 'Data Science',
-        cidade: 'São Paulo'
+        nome: 'Julia',
+        idade: 19,
+        ativo: false,
+        cursos: ['JavaScript', 'React'],
+        endereco: {
+            cidade: 'Belo Horizonte',
+            estado: 'MG'
+        }
     }
 ])
 ```
 
-## Exercício 4 — Consultar alunos
+### Exercícios
 
-```javascript
-db.alunos.find()
-```
+**Nível 1 — Básico**
 
-Objetivo: visualizar todos os registros.
+1. Mostrar todos os alunos.
+2. Pesquisar somente a aluna Maraisa.
+3. Pesquisar alunos com idade igual a 22.
+4. Pesquisar alunos ativos.
+5. Contar quantos alunos existem.
 
-## Exercício 5 — Buscar um aluno específico
+**Nível 2 — Filtros**
+
+6. Pesquisar alunos com idade maior que 18.
+7. Pesquisar alunos com idade menor que 25.
+8. Pesquisar alunos com idade maior ou igual a 20.
+9. Pesquisar alunos com idade diferente de 17.
+10. Pesquisar alunos com idade 17, 19 ou 22.
+
+**Nível 3 — Operadores lógicos**
+
+11. Pesquisar alunos ativos com idade maior que 18.
+12. Pesquisar alunos com idade 17 ou 30.
+13. Pesquisar alunos com idade entre 18 e 25.
+14. Pesquisar alunos que não sejam ativos e tenham mais de 18 anos.
+
+**Nível 4 — Pesquisa avançada**
+
+15. Pesquisar alunos de Juiz de Fora.
+16. Pesquisar nomes que começam com a letra A.
+17. Pesquisar alunos que estudam JavaScript.
+18. Pesquisar alunos que estudam JavaScript e React.
+19. Ordenar os alunos por idade crescente.
+20. Mostrar somente os três primeiros alunos.
+
+**Nível 5 — Atualização e exclusão**
+
+21. Alterar a idade da Maraisa para 26.
+22. Adicionar o curso MongoDB à Maraisa.
+23. Alterar todos os alunos inativos para ativos.
+24. Remover o curso Python de um aluno.
+25. Excluir um aluno específico.
+
+### Gabarito de alguns exercícios
+
+**Exercício 6:**
 
 ```javascript
 db.alunos.find({
-    nome: 'Enzzo'
+    idade: { $gt: 18 }
 })
 ```
 
-Objetivo: localizar um documento por nome.
+**Exercício 11:**
 
-## Exercício 6 — Atualizar um aluno
+```javascript
+db.alunos.find({
+    ativo: true,
+    idade: { $gt: 18 }
+})
+```
+
+**Exercício 13:**
+
+```javascript
+db.alunos.find({
+    idade: {
+        $gte: 18,
+        $lte: 25
+    }
+})
+```
+
+**Exercício 15:**
+
+```javascript
+db.alunos.find({
+    'endereco.cidade': 'Juiz de Fora'
+})
+```
+
+**Exercício 17:**
+
+```javascript
+db.alunos.find({
+    cursos: 'JavaScript'
+})
+```
+
+**Exercício 19:**
+
+```javascript
+db.alunos.find().sort({
+    idade: 1
+})
+```
+
+**Exercício 21:**
 
 ```javascript
 db.alunos.updateOne(
-    { nome: 'Enzzo' },
+    { nome: 'Maraisa' },
     {
         $set: {
-            curso: 'Full Stack Developer'
+            idade: 26
         }
     }
 )
 ```
 
-Objetivo: alterar uma informação existente.
-
-## Exercício 7 — Excluir um aluno
-
-```javascript
-db.alunos.deleteOne({
-    nome: 'Leonel'
-})
-```
-
-Objetivo: remover um registro específico.
-
 ---
 
-# ⚠️ ERROS COMUNS E SOLUÇÕES
+# ⚠️ 24. Erros comuns
 
-## Erro 1 — mongosh não é reconhecido
+### 1. Comando `mongosh` não reconhecido
 
-Mensagem:
+Erro:
 
 ```text
-mongosh não é reconhecido como comando
+mongosh is not recognized
 ```
 
-Possível motivo:
+Possível solução:
 
-O MongoDB Shell não está instalado ou não foi adicionado ao PATH.
+- Verificar se o MongoDB Shell está instalado.
+- Verificar se o caminho de instalação está no PATH do Windows.
+- Reiniciar o terminal após a instalação.
 
-Solução:
+### 2. Erro ao conectar ao MongoDB
 
-- Instalar o MongoDB Shell.
-- Reiniciar o terminal.
-- Executar `mongosh --version`.
-
-## Erro 2 — ReferenceError: mongosh is not defined
-
-Motivo:
-
-Você está tentando executar `mongosh` dentro do próprio MongoDB Shell.
-
-Solução:
-
-Saia com:
-
-```javascript
-exit
-```
-
-Depois execute no PowerShell:
+Verifique se o serviço está funcionando:
 
 ```powershell
-mongosh
+Get-Service MongoDB
 ```
 
-## Erro 3 — SyntaxError: Missing semicolon
+Se estiver parado, abra o PowerShell como administrador:
 
-Pode acontecer ao digitar comandos do PowerShell dentro do MongoDB Shell ou utilizar sintaxe incorreta.
+```powershell
+Start-Service MongoDB
+```
 
-Confira se você está no ambiente correto.
+### 3. Banco não aparece em `show dbs`
 
-## Erro 4 — Não aparece o banco em show dbs
-
-Motivo:
-
-O banco pode ter sido selecionado com `use`, mas ainda não recebeu nenhum dado.
-
-Solução:
+O MongoDB só apresenta normalmente bancos que já possuem dados armazenados.
 
 Insira um documento:
 
@@ -1190,137 +1519,100 @@ db.alunos.insertOne({
 })
 ```
 
-Depois:
+### 4. Erro de sintaxe
+
+Exemplo incorreto:
 
 ```javascript
-show dbs
+{
+  "nome: "Maraisa",
+  "idade": 25
+}
 ```
 
-## Erro 5 — collections is not defined
-
-Motivo:
-
-O comando foi digitado incorretamente.
-
-Solução:
+Exemplo correto:
 
 ```javascript
-show collections
+{
+  "nome": "Maraisa",
+  "idade": 25
+}
 ```
 
-## Erro 6 — db.alunos.find mostra uma função
+Verifique:
 
-Motivo:
+- Aspas abertas e fechadas.
+- Vírgulas entre os campos.
+- Chaves de abertura e fechamento.
+- Parênteses dos comandos.
 
-Foi digitado:
+### 5. Esquecer os parênteses do find
+
+Incorreto:
 
 ```javascript
 db.alunos.find
 ```
 
-Esse comando referencia a função, mas não a executa.
-
-Solução:
+Correto:
 
 ```javascript
 db.alunos.find()
 ```
 
-Os parênteses executam a função.
+### 6. Digitar `collections` sozinho
 
----
+Incorreto:
 
-# 📊 MEU AMBIENTE DE DESENVOLVIMENTO
-
-Configuração utilizada durante as aulas:
-
-| Ferramenta          | Versão / Informação |
-| ------------------- | ------------------- |
-| Sistema operacional | Windows             |
-| Terminal            | Windows PowerShell  |
-| MongoDB Server      | 9.0.8               |
-| MongoDB Shell       | 2.14.3              |
-| MongoDB Compass     | Instalado           |
-| Endereço local      | 127.0.0.1:27017     |
-| Curso               | Full Stack          |
-| Instituição         | Codi Academy        |
-
-### Banco de estudos
-
-```text
-codi_academy
+```javascript
+collections
 ```
 
-### Coleções criadas
+Correto:
 
-```text
-alunos
-cursos
-```
-
-### Exemplos de documentos estudados
-
-Aluno:
-
-```json
-{
-    "nome": "Leonel"
-}
-```
-
-Aluna:
-
-```json
-{
-    "nome": "Ana Silva",
-    "idade": 22,
-    "curso": "Full-Stack",
-    "cidade": "Juiz de Fora"
-}
-```
-
-Curso:
-
-```json
-{
-    "curso": "Data Science",
-    "duracao": "6 meses",
-    "modalidade": "online",
-    "instituicao": "codi academy"
-}
+```javascript
+show collections
 ```
 
 ---
 
-# 🎯 OBJETIVO DOS ESTUDOS
+# 🚀 25. Próximos passos
 
-Desenvolver conhecimento prático em bancos de dados NoSQL, compreendendo a estrutura do MongoDB e aprendendo a manipular informações por meio de comandos.
+Depois de dominar os conceitos e comandos básicos, os próximos assuntos importantes para continuar estudando MongoDB são:
 
-Próximas etapas de aprendizado:
-
-- Consultas avançadas.
-- Operadores de comparação.
-- Filtros e ordenação.
-- Arrays e documentos aninhados.
-- Índices.
-- Relacionamento entre documentos.
-- Node.js com MongoDB.
-- Mongoose.
-- Integração com APIs.
-
----
-
-# 🔗 DOCUMENTAÇÃO OFICIAL
-
-- MongoDB: https://www.mongodb.com/
-- MongoDB Community Server: https://www.mongodb.com/try/download/community
-- MongoDB Shell: https://www.mongodb.com/try/download/shell
-- MongoDB Compass: https://www.mongodb.com/try/download/compass
-- MongoDB Manual: https://www.mongodb.com/docs/manual/
-- MongoDB Shell Documentation: https://www.mongodb.com/docs/mongodb-shell/
+- Modelagem de dados.
+- Relacionamentos entre documentos.
+- Referências e documentos incorporados.
+- Aggregation Pipeline.
+- Índices e desempenho.
+- Validação de documentos.
+- Integração com Node.js.
+- Integração com Express.
+- MongoDB Atlas.
+- Integração com aplicações React.
 
 ---
 
-**Estudos em andamento — Full Stack | Codi Academy**
+# 📌 Ambiente de estudos
 
-Aprender. Praticar. Construir. Evoluir. 🚀
+**Curso:** Full Stack — Codi Academy
+
+**Banco de dados:** MongoDB Community Server
+
+**Versão do servidor:** 9.0.8
+
+**MongoDB Shell:** 2.14.3
+
+**Interface gráfica:** MongoDB Compass
+
+**Sistema operacional:** Windows
+
+**Linguagem utilizada nos exemplos:** JavaScript (mongosh)
+
+---
+
+<p align="center">
+  Desenvolvido durante os estudos de Full Stack na Codi Academy.
+  <br />
+  <strong>Aprender. Praticar. Construir. Evoluir.</strong>
+</p>
